@@ -201,6 +201,24 @@ footer{background:#07070b}
  .section{padding-top:85px;padding-bottom:85px}
 }
 @media(max-width:550px){
+ .hero{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-height:0;
+  height:auto;
+  max-height:none;
+  padding:12px 7% 55px;
+  gap:0;
+ }
+ .visual{
+  order:0;
+  height:clamp(310px,88vw,390px);
+  width:100%;
+  margin:0 auto -12px;
+ }
+ .content{order:1}
+ .orbit-label{bottom:18px;right:4px;font-size:9px}
  nav{height:68px}
  .menu-toggle{display:block}
  .navright{gap:9px}
