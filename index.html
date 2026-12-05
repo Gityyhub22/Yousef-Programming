@@ -3,717 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08080c">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="Yousef Programming — Websites, applications and digital experiences built with precision.">
 <title>Yousef Programming — Digital Studio</title>
-<meta name="description" content="Yousef Programming — Independent digital developer in Iraq. Professional websites, Android applications and digital experiences.">
-<meta name="author" content="Yousef Programming">
-<meta property="og:title" content="Yousef Programming — Digital Studio">
-<meta property="og:description" content="Websites, Android apps and digital experiences built with purpose.">
-<meta property="og:type" content="website">
-<meta name="color-scheme" content="dark">
-
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript></noscript>
 <style>
-:root{--bg:#08080c;--panel:#101016;--white:#f5f3fa;--muted:#85818f;--purple:#a78bfa;--line:#ffffff12}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+:root{
+ --bg:#050507;--surface:#0b0a10;--surface2:#100e17;
+ --text:#f2eff8;--muted:#898493;--purple:#a78bfa;
+ --line:rgba(255,255,255,.09);--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+ overflow-x:hidden;line-height:1.6;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 75% 15%,#25153d30,transparent 38%),
+ radial-gradient(ellipse at 5% 75%,#17102722,transparent 35%);
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
-nav{height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
-.logo{font-weight:900;font-size:21px;letter-spacing:-1px}
+.container{width:min(var(--max),88%);margin:auto}
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ height:78px;border-bottom:1px solid transparent;
+ transition:.3s;background:rgba(5,5,7,.72);
+ backdrop-filter:blur(18px);
+}
+header.scrolled{border-color:var(--line);background:rgba(5,5,7,.92)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.8px}
 .logo span{color:var(--purple)}
-.links{display:flex;gap:34px;color:#aaa6b3;font-size:13px}
-.links a:hover{color:white}
-.navright{display:flex;align-items:center;gap:20px}
-.lang{background:none;border:1px solid var(--line);color:white;padding:9px 13px;border-radius:30px;cursor:pointer;font-size:12px}
-.hero{min-height:700px;height:calc(100vh - 82px);max-height:900px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 10%;position:relative}
-.hero:before{content:"";position:absolute;width:500px;height:500px;background:#7645ca16;filter:blur(110px);border-radius:50%;left:5%;top:20%;pointer-events:none}
-.content{position:relative;z-index:2}
-.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:9px 14px;border-radius:30px;color:#bbb5c8;font-size:11px;letter-spacing:1px;margin-bottom:30px}
-.dot{width:7px;height:7px;background:#a78bfa;border-radius:50%;box-shadow:0 0 12px #a78bfa}
-h1{font-size:clamp(49px,7vw,91px);line-height:1.04;letter-spacing:-6px;font-weight:800}
-h1 .purple{background:linear-gradient(110deg,#d9c5ff,#9870ef 55%,#6845b9);background-clip:text;color:transparent}
-.intro{color:#9995a2;line-height:1.9;max-width:470px;font-size:15px;margin:27px 0 34px}
-.actions{display:flex;gap:13px;flex-wrap:wrap}
-.btn{padding:15px 22px;border-radius:7px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:12px;transition:.3s;border:1px solid var(--line)}
-.btn.primary{background:#a78bfa;color:#0a0810;border-color:#a78bfa}
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 40px #a78bfa28}
-.btn.secondary{color:#e4dff0}
-.visual{height:480px;position:relative;display:grid;place-items:center}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:auto;cursor:grab}
-.orbit-label{position:absolute;z-index:2;bottom:35px;right:0;color:#8b849a;font-size:10px;letter-spacing:3px}
-.stats{display:flex;gap:50px;margin-top:65px}
-.stat strong{font-size:23px;display:block;letter-spacing:-1px}
-.stat small{color:#777381;font-size:10px;letter-spacing:1px;display:block;margin-top:7px}
-.section{padding:115px 10%;border-top:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:52px;gap:20px}
-.eyebrow{color:var(--purple);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:17px}
-h2{font-size:clamp(35px,5vw,55px);letter-spacing:-2.5px}
-.section-head p{color:var(--muted);font-size:13px;max-width:300px;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:linear-gradient(145deg,#14131c,#0d0c12);border:1px solid var(--line);padding:31px;border-radius:12px;min-height:245px;transition:.4s;position:relative;overflow:hidden}
-.card:after{content:"";position:absolute;width:150px;height:150px;background:#9b75ee12;filter:blur(60px);right:-50px;bottom:-50px}
-.card:hover{border-color:#a78bfa70;transform:translateY(-7px)}
-.number{font-size:11px;color:var(--purple);letter-spacing:2px}
-.card-icon{font-size:28px;margin:29px 0 19px}
-.card h3{font-size:18px;margin-bottom:12px}
-.card p{font-size:12px;color:#8d8997;line-height:1.8}
-.stack{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.chip{padding:11px 16px;border:1px solid var(--line);border-radius:6px;color:#c0bacb;font-size:12px;background:#ffffff04}
-.contact{background:radial-gradient(ellipse at 50% 100%,#7651b820,transparent 60%);text-align:center;padding:130px 20px}
-.contact h2{font-size:clamp(40px,7vw,75px);margin-bottom:20px}
-.contact p{color:var(--muted);font-size:14px;margin-bottom:32px}
-footer{padding:30px 9%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#696573;font-size:11px}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.reveal.show{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding:90px 8% 30px;height:auto}.visual{height:390px;grid-row:1}.content{grid-row:2}.stats{margin:40px 0}.cards{grid-template-columns:1fr 1fr}.links{gap:15px}.section{padding:85px 8%}}
-@media(max-width:550px){nav{padding:0 6%;height:70px}.links{display:none}.hero{padding:35px 7%}.visual{height:330px}h1{letter-spacing:-3px}.stats{gap:27px}.section-head{display:block}.section-head p{margin-top:18px}.cards{grid-template-columns:1fr}.contact{padding:100px 8%}footer{flex-direction:column}}
-</style>
-
-<style id="yp-upgrade">
-.yp-section{max-width:1120px;margin:110px auto;padding:0 6%;position:relative}
-.yp-kicker{font-size:11px;letter-spacing:3px;color:#a78bfa;font-weight:800;margin-bottom:18px}
-.yp-section h2{font-size:clamp(30px,5vw,54px);letter-spacing:-2px;line-height:1.1;margin:0 0 16px;color:#f5f3fa}
-.yp-intro{color:#9995a7;max-width:560px;line-height:1.8;margin-bottom:34px}
-.yp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.yp-card{background:linear-gradient(145deg,#15131d,#0c0b11);border:1px solid #292433;border-radius:18px;padding:26px;min-height:205px;transition:transform .25s,border-color .25s,background .25s}
-.yp-card:hover{transform:translateY(-6px);border-color:#8a67ff;background:#191522}
-.yp-card>span{font-size:10px;letter-spacing:2px;color:#a78bfa;font-weight:800}
-.yp-card h3{font-size:22px;margin:25px 0 10px;color:#f4f1fa}
-.yp-card p{font-size:14px;line-height:1.8;color:#aaa6b4;margin:0}
-.yp-card small{display:inline-block;margin-top:20px;color:#a78bfa;font-size:9px;letter-spacing:2px}
-@media(max-width:760px){.yp-section{margin:72px auto}.yp-grid{grid-template-columns:1fr}.yp-card{min-height:0}.yp-section h2{letter-spacing:-1px}}
-@media(prefers-reduced-motion:reduce){.yp-card{transition:none}.yp-card:hover{transform:none}}
-</style>
-
-<style id="night-upgrade">
-:root{
- --bg:#07070b;--panel:#111019;--white:#f7f5fc;
- --muted:#9994a5;--purple:#a78bfa;--line:#ffffff14;
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a,.language{
+ color:#aaa5b4;font-size:12px;transition:.2s;
 }
-html{scroll-padding-top:90px}
-body{
- background:
- radial-gradient(ellipse at 80% 5%,#24153d33,transparent 35%),
- radial-gradient(ellipse at 10% 55%,#25144222,transparent 35%),
- #07070b;
+.nav-links a:hover,.language:hover{color:white}
+.nav-right{display:flex;align-items:center;gap:22px}
+.language{background:none;border:0;cursor:pointer;color:var(--purple)}
+.nav-cta{
+ padding:10px 17px;border:1px solid #a78bfa55;
+ border-radius:5px;font-size:11px;letter-spacing:.3px;
+ transition:.25s;
 }
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:linear-gradient(#ffffff06 1px,transparent 1px),
- linear-gradient(90deg,#ffffff06 1px,transparent 1px);
- background-size:65px 65px;
- mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-nav{
- position:sticky;top:0;height:76px;
- background:#09080dcc;backdrop-filter:blur(22px);
- border-bottom:1px solid #ffffff12;
-}
-.logo{font-size:23px}
-.logo span{color:#b99cff}
-.links a{transition:color .2s}
-.links a:hover{color:#b99cff}
-.hero{min-height:650px}
-.hero:before{
- background:#8453e326;filter:blur(125px);
- animation:glow 9s ease-in-out infinite alternate;
-}
-@keyframes glow{from{transform:translate(0,0) scale(.9)}to{transform:translate(70px,35px) scale(1.2)}}
-.tag{background:#ffffff05;backdrop-filter:blur(12px)}
-.dot{animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 20px 5px #a78bfa55}}
-h1{letter-spacing:-5px}
-.btn{border-radius:9px}
-.btn.primary{
- background:linear-gradient(120deg,#c3aaff,#9270e7);
- box-shadow:0 5px 30px #8c65e522;
-}
-.btn.primary:hover{box-shadow:0 10px 45px #9c72ff55}
-.visual{isolation:isolate}
-.orbit-label{color:#aaa0bf}
-.section{border-color:#ffffff0e}
-.card,.yp-card{
- background:linear-gradient(145deg,#171520,#0c0b11);
- border-color:#ffffff13;
- box-shadow:0 12px 40px #00000022;
-}
-.card:hover,.yp-card:hover{
- border-color:#a78bfa88;
- box-shadow:0 18px 55px #8c62e51a;
-}
-.yp-section{margin-top:100px;margin-bottom:100px}
-.yp-card{min-height:225px}
-.yp-project{position:relative;overflow:hidden}
-.yp-project:after{
- content:"";position:absolute;width:130px;height:130px;
- right:-55px;top:-55px;border-radius:50%;
- background:#a78bfa18;filter:blur(30px);pointer-events:none;
-}
-.contact{
- border-top:1px solid #ffffff0c;
- border-bottom:1px solid #ffffff0c;
-}
-footer{background:#07070b}
-.scroll-progress{
- position:fixed;z-index:100;top:0;left:0;height:2px;width:0;
- background:linear-gradient(90deg,#7550cb,#d2baff);
- box-shadow:0 0 14px #a78bfa;
-}
-.ambient-glow{
- position:fixed;z-index:-1;pointer-events:none;
- width:350px;height:350px;right:-200px;top:35%;
- border-radius:50%;background:#8857dc12;filter:blur(90px);
-}
-.floating-whatsapp{
- position:fixed;right:23px;bottom:23px;z-index:50;
- display:flex;align-items:center;gap:10px;
- padding:12px 17px;border-radius:40px;
- background:#171322;border:1px solid #a78bfa55;
- color:#eee7ff;font-size:10px;letter-spacing:1.5px;
- box-shadow:0 10px 40px #0009;transition:.25s;
-}
-.floating-whatsapp:hover{transform:translateY(-5px);background:#251b37}
-.wa-icon{
- width:25px;height:25px;border-radius:50%;
- display:grid;place-items:center;background:#a78bfa;
- color:#09070d;font-size:13px;font-weight:900;
-}
-.back-top{
- position:fixed;right:27px;bottom:85px;z-index:50;
- width:40px;height:40px;border-radius:50%;
- border:1px solid #ffffff22;background:#171322;color:white;
- font-size:20px;cursor:pointer;opacity:0;pointer-events:none;
- transform:translateY(10px);transition:.25s;
-}
-.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.nav-cta:hover{background:var(--purple);color:#09070d}
 .menu-toggle{
- display:none;background:#171322;border:1px solid #ffffff20;
- color:white;padding:9px 12px;border-radius:8px;cursor:pointer;
+ display:none;background:none;border:0;color:white;
+ font-size:24px;cursor:pointer;
 }
-.mobile-menu{display:none}
-.reveal{will-change:opacity,transform}
-::selection{background:#a78bfa;color:#08070b}
+.hero{
+ min-height:790px;padding:145px 0 90px;
+ display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:30px;position:relative;
+}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{
+ display:flex;align-items:center;gap:11px;
+ color:var(--purple);font-size:10px;font-weight:700;
+ letter-spacing:3px;text-transform:uppercase;margin-bottom:28px;
+}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--purple)}
+h1{
+ font-size:clamp(54px,7.4vw,100px);line-height:.99;
+ letter-spacing:-6px;font-weight:800;max-width:690px;
+}
+h1 .accent{
+ background:linear-gradient(110deg,#e0d2ff,#a78bfa 55%,#6746ad);
+ color:transparent;background-clip:text;
+}
+.hero-description{
+ color:var(--muted);font-size:15px;line-height:1.9;
+ max-width:460px;margin:30px 0 34px;
+}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:48px;padding:0 21px;border-radius:5px;
+ font-size:12px;font-weight:700;transition:.25s;
+}
+.btn-primary{
+ color:#09070d;background:linear-gradient(120deg,#d4c1ff,#9873e9);
+ box-shadow:0 5px 35px #a78bfa20;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px #a78bfa45}
+.btn-outline{border:1px solid var(--line);color:#ddd8e7}
+.btn-outline:hover{border-color:var(--purple);color:white}
+.hero-meta{
+ display:flex;gap:35px;margin-top:65px;padding-top:24px;
+ border-top:1px solid var(--line);max-width:440px;
+}
+.meta strong{display:block;font-size:20px;letter-spacing:-1px}
+.meta small{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.visual{
+ height:500px;position:relative;display:grid;place-items:center;
+ perspective:1000px;isolation:isolate;
+}
+.visual:before{
+ content:"";position:absolute;width:70%;height:70%;
+ background:#7547d51c;filter:blur(90px);border-radius:50%;
+}
+.scene{
+ width:min(390px,90%);aspect-ratio:1;position:relative;
+ transform-style:preserve-3d;transition:transform .15s ease-out;
+ animation:float 7s ease-in-out infinite;
+}
+.core{
+ position:absolute;inset:28%;border-radius:30%;
+ background:linear-gradient(145deg,#d6c2ff 0%,#8e62dc 20%,#24143e 52%,#08070d 85%);
+ box-shadow:inset -18px -18px 40px #050408,
+ inset 9px 8px 22px #e6d7ff8a,0 0 55px #9464e65c;
+ transform:rotateX(58deg) rotateZ(45deg);
+}
+.core:before{
+ content:"";position:absolute;inset:15%;border:1px solid #ffffff65;
+ border-radius:24%;box-shadow:0 0 30px #c6aaff60;
+}
+.core:after{
+ content:"";position:absolute;inset:34%;border-radius:50%;
+ background:#e8ddff;box-shadow:0 0 22px 9px #a78bfa,0 0 70px 20px #8853dc;
+}
+.ring{
+ position:absolute;inset:8%;border:1px solid #bda2ff80;
+ border-radius:50%;transform:rotateX(68deg) rotateZ(-28deg);
+ box-shadow:0 0 20px #9b72ed1c;
+}
+.ring.two{inset:1%;transform:rotateY(65deg) rotateZ(24deg);border-color:#8460c877}
+.ring.three{inset:16%;transform:rotateX(35deg) rotateY(55deg) rotateZ(70deg);border-color:#d3c1ff60}
+.node{
+ position:absolute;width:10px;height:10px;border-radius:50%;
+ background:#e3d5ff;box-shadow:0 0 18px 5px #a78bfa;
+ top:13%;left:20%;
+}
+.node.two{top:77%;left:83%;width:7px;height:7px}
+.node.three{top:24%;left:88%;width:5px;height:5px}
+.scene-label{
+ position:absolute;bottom:25px;right:0;color:#777184;
+ font-size:9px;letter-spacing:3px;
+}
+.scene-index{
+ position:absolute;top:20px;left:0;color:#625b70;
+ font-size:10px;letter-spacing:2px;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-15px) rotateY(8deg)}}
+.section{padding:120px 0;border-top:1px solid var(--line)}
+.section-heading{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:25px;margin-bottom:55px;
+}
+.section-kicker{color:var(--purple);font-size:10px;letter-spacing:3px;margin-bottom:14px}
+h2{font-size:clamp(35px,5vw,58px);line-height:1.05;letter-spacing:-2.5px}
+.section-heading>p{max-width:310px;color:var(--muted);font-size:13px;line-height:1.9}
+.services{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ border:1px solid var(--line);
+}
+.service{
+ padding:35px 30px;min-height:255px;
+ background:linear-gradient(145deg,#100e16,#09080d);
+ border-right:1px solid var(--line);transition:.3s;
+}
+.service:last-child{border-right:0}
+.service:hover{background:#151020;transform:translateY(-5px)}
+.service-number{font-size:10px;color:var(--purple);letter-spacing:2px}
+.service-icon{font-size:26px;margin:30px 0 20px;color:#c8b4ff}
+.service h3{font-size:19px;letter-spacing:-.5px;margin-bottom:12px}
+.service p{font-size:12px;color:var(--muted);line-height:1.9}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-copy p{color:var(--muted);font-size:14px;line-height:2;margin-top:23px;max-width:520px}
+.about-panel{
+ min-height:310px;padding:35px;border:1px solid var(--line);
+ background:radial-gradient(circle at 80% 15%,#39205a50,transparent 55%),#0a090e;
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+.panel-top{color:var(--purple);font-size:10px;letter-spacing:3px}
+.panel-title{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-2px}
+.panel-bottom{display:flex;justify-content:space-between;color:#827b8e;font-size:10px;letter-spacing:1px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.work-card{
+ min-height:260px;padding:30px;border:1px solid var(--line);
+ background:linear-gradient(145deg,#121019,#09080c);
+ position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+ transition:.3s;
+}
+.work-card:hover{border-color:#a78bfa65;transform:translateY(-4px)}
+.work-card:before{
+ content:"";position:absolute;width:180px;height:180px;
+ border-radius:50%;right:-70px;top:-80px;
+ background:#a78bfa12;filter:blur(30px);
+}
+.work-type{font-size:10px;color:var(--purple);letter-spacing:2px}
+.work-card h3{font-size:27px;letter-spacing:-1px}
+.work-card p{max-width:360px;color:var(--muted);font-size:12px;line-height:1.8;margin-top:8px}
+.work-arrow{align-self:flex-end;font-size:22px;color:#c6b1ff}
+.contact{
+ padding:100px 0;text-align:center;
+ background:radial-gradient(ellipse at 50% 100%,#39205a40,transparent 60%);
+}
+.contact h2{max-width:750px;margin:0 auto}
+.contact>div>p{max-width:470px;margin:22px auto 30px;color:var(--muted);font-size:14px;line-height:1.9}
+footer{border-top:1px solid var(--line);padding:27px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;color:#777181;font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.mobile-panel{display:none}
+[dir=rtl] body{text-align:right}
+[dir=rtl] .eyebrow:before{display:none}
+[dir=rtl] .eyebrow:after{content:"";width:25px;height:1px;background:var(--purple)}
+[dir=rtl] .service{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .service:last-child{border-left:0}
+[dir=rtl] .scene-label{right:auto;left:0}
 @media(max-width:850px){
- .hero{min-height:auto;padding-top:65px;padding-bottom:50px}
- .section{padding-top:85px;padding-bottom:85px}
+ .hero{grid-template-columns:1fr;padding-top:120px;gap:0;min-height:auto}
+ .hero-copy{order:2}.visual{order:1;height:390px}
+ .scene{width:310px}
+ .hero-meta{margin-top:45px}
+ .about-grid{gap:35px}
+ .services{grid-template-columns:1fr}
+ .service{border-right:0;border-bottom:1px solid var(--line);min-height:210px}
+ .service:last-child{border-bottom:0}
+ [dir=rtl] .service{border-left:0}
 }
-@media(max-width:550px){
- .hero{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  min-height:0;
-  height:auto;
-  max-height:none;
-  padding:12px 7% 55px;
-  gap:0;
- }
- .visual{
-  order:0;
-  height:clamp(310px,88vw,390px);
-  width:100%;
-  margin:0 auto -12px;
- }
- .content{order:1}
- .orbit-label{bottom:18px;right:4px;font-size:9px}
- nav{height:68px}
+@media(max-width:600px){
+ .container{width:88%}
+ header{height:68px}
+ .nav-links,.nav-cta{display:none}
  .menu-toggle{display:block}
- .navright{gap:9px}
- .mobile-menu{
-  position:fixed;z-index:90;top:68px;left:0;right:0;
-  padding:15px 7% 22px;background:#0b0a10f5;
-  backdrop-filter:blur(20px);border-bottom:1px solid #ffffff18;
-  flex-direction:column;gap:0;
+ .nav-right{gap:15px}
+ .mobile-panel{
+  position:absolute;top:68px;left:0;width:100%;
+  padding:15px 6% 22px;background:#09080df5;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;
  }
- .mobile-menu.open{display:flex}
- .mobile-menu a{padding:15px 5px;color:#d8d2e3;border-bottom:1px solid #ffffff0c}
- .hero{padding-top:25px}
- h1{font-size:clamp(47px,13vw,70px);letter-spacing:-3px}
- .visual{height:290px}
- .stats{justify-content:space-between;gap:12px}
- .stat strong{font-size:20px}
- .stat small{font-size:8px}
- .floating-whatsapp{right:15px;bottom:15px}
- .back-top{right:21px;bottom:75px}
+ .mobile-panel.open{display:flex}
+ .mobile-panel a{padding:13px 5px;border-bottom:1px solid var(--line);font-size:13px;color:#c5bfce}
+ .hero{padding:95px 0 65px}
+ .visual{height:300px}
+ .scene{width:260px}
+ h1{font-size:clamp(49px,14vw,72px);letter-spacing:-3.5px}
+ .hero-description{font-size:13px;margin:23px 0 27px}
+ .hero-meta{gap:20px;margin-top:40px}
+ .meta strong{font-size:17px}
+ .meta small{font-size:8px;letter-spacing:1px}
+ .section{padding:85px 0}
+ .section-heading{display:block;margin-bottom:35px}
+ .section-heading>p{margin-top:18px}
+ .about-grid,.work-grid{grid-template-columns:1fr}
+ .about-panel{min-height:250px}
+ .service{padding:28px 23px}
+ .work-card{min-height:220px}
+ .contact{padding:80px 0}
+ .footer-inner{flex-direction:column;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
 </style>
-
 </head>
 <body>
-<nav>
-<a class="logo" href="#">يوسف<span>.</span></a>
-<div class="links">
-<a href="#services" data-en="Services" data-ku="خزمەتگوزارییەکان" data-ar="الخدمات">Services</a>
-<a href="#about" data-en="About" data-ku="دەربارە" data-ar="عني">About</a>
-<a href="#contact" data-en="Contact" data-ku="پەیوەندی" data-ar="تواصل">Contact</a>
-</div>
-<div class="navright">
-<button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><button class="lang" id="language">عربي / EN</button>
-</div>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-<a href="#services">Services</a>
-<a href="#about">About</a>
-<a href="#yp-work">Projects</a>
-<a href="#contact">Contact</a>
-</div>
-<div class="scroll-progress" id="scroll-progress"></div>
-<div class="ambient-glow"></div>
+<header id="header">
+ <div class="container nav">
+  <a class="logo" href="#home">YOUSIF<span>.</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+   <a href="#services" data-en="Services" data-ar="الخدمات" data-ku="خزمەتگوزارییەکان">Services</a>
+   <a href="#about" data-en="About" data-ar="من أنا" data-ku="دەربارە">About</a>
+   <a href="#work" data-en="Work" data-ar="الأعمال" data-ku="کارەکان">Work</a>
+   <a href="#contact" data-en="Contact" data-ar="تواصل" data-ku="پەیوەندی">Contact</a>
+  </nav>
+  <div class="nav-right">
+   <button class="language" id="language">EN / AR / KU</button>
+   <a class="nav-cta" href="#contact" data-en="LET'S TALK ↗" data-ar="لنتحدث ↗" data-ku="با گفتوگۆ بکەین ↗">LET'S TALK ↗</a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+ <nav class="mobile-panel" id="mobilePanel">
+  <a href="#services" data-en="Services" data-ar="الخدمات" data-ku="خزمەتگوزارییەکان">Services</a>
+  <a href="#about" data-en="About" data-ar="من أنا" data-ku="دەربارە">About</a>
+  <a href="#work" data-en="Work" data-ar="الأعمال" data-ku="کارەکان">Work</a>
+  <a href="#contact" data-en="Contact" data-ar="تواصل" data-ku="پەیوەندی">Contact</a>
+ </nav>
+</header>
 
 <main>
-<section class="hero">
-<div class="content">
-<div class="tag"><span class="dot"></span> INDEPENDENT DIGITAL DEVELOPER</div>
-<h1>Building<br>digital <span class="purple">things.</span></h1>
-<p class="intro" data-en="I design and develop modern websites, applications and digital experiences. Focused on clean design, useful functionality and details that matter." data-ar="أصمم وأطور مواقع الويب والتطبيقات والتجارب الرقمية الحديثة. أركز على التصميم النظيف والوظائف العملية والتفاصيل المهمة.">I design and develop modern websites, applications and digital experiences. Focused on clean design, useful functionality and details that matter.</p>
-<div class="actions">
-<a class="btn primary" href="#services" data-en="Explore my work ↗" data-ar="اكتشف أعمالي ↗">Explore my work ↗</a>
-<a class="btn secondary" href="#contact" data-en="Get in touch ↗" data-ar="تواصل معي ↗">Get in touch ↗</a>
-</div>
-<div class="stats">
-<div class="stat"><strong>01</strong><small>DESIGN FIRST</small></div>
-<div class="stat"><strong>02</strong><small>BUILT FOR PEOPLE</small></div>
-<div class="stat"><strong>03</strong><small>ALWAYS EVOLVING</small></div>
-</div>
-</div>
-<div class="visual">
-<canvas id="scene"></canvas>
-<div class="orbit-label">INTERACTIVE 3D / 001</div>
-</div>
+<section class="container hero" id="home">
+ <div class="hero-copy">
+  <div class="eyebrow" data-en="INDEPENDENT DIGITAL STUDIO" data-ar="استوديو رقمي مستقل" data-ku="ستۆدیۆیەکی دیجیتاڵی سەربەخۆ">INDEPENDENT DIGITAL STUDIO</div>
+  <h1 data-en="Ideas into<br><span class='accent'>digital reality.</span>" data-ar="نحوّل الأفكار إلى<br><span class='accent'>واقع رقمي.</span>" data-ku="بیرۆکەکان دەگۆڕین بۆ<br><span class='accent'>واقیعی دیجیتاڵی.</span>">Ideas into<br><span class="accent">digital reality.</span></h1>
+  <p class="hero-description" data-en="I design and build websites, applications and digital experiences with a focus on precision, performance and meaningful details." data-ar="أصمم وأطور المواقع والتطبيقات والتجارب الرقمية مع التركيز على الدقة والأداء والتفاصيل المهمة." data-ku="ماڵپەڕ و ئەپ و ئەزموونی دیجیتاڵی دروست دەکەم، بە گرنگیدان بە وردەکاری و خێرایی و کوالێتی.">I design and build websites, applications and digital experiences with a focus on precision, performance and meaningful details.</p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#work" data-en="Explore my work ↗" data-ar="استكشف أعمالي ↗" data-ku="کارەکانم ببینە ↗">Explore my work ↗</a>
+   <a class="btn btn-outline" href="#contact" data-en="Get in touch" data-ar="تواصل معي" data-ku="پەیوەندیم پێوە بکە">Get in touch</a>
+  </div>
+  <div class="hero-meta">
+   <div class="meta"><strong>01</strong><small data-en="DESIGN FIRST" data-ar="التصميم أولاً" data-ku="دیزاین لە پێشەوە">DESIGN FIRST</small></div>
+   <div class="meta"><strong>02</strong><small data-en="BUILT WITH CARE" data-ar="تنفيذ باهتمام" data-ku="بە وردەکاری دروستکراوە">BUILT WITH CARE</small></div>
+   <div class="meta"><strong>03</strong><small data-en="ALWAYS EVOLVING" data-ar="تطوير مستمر" data-ku="بەردەوام لە پێشکەوتن">ALWAYS EVOLVING</small></div>
+  </div>
+ </div>
+ <div class="visual" id="visual">
+  <div class="scene" id="scene">
+   <div class="ring"></div><div class="ring two"></div><div class="ring three"></div>
+   <div class="core"></div>
+   <i class="node"></i><i class="node two"></i><i class="node three"></i>
+  </div>
+  <div class="scene-index">YP / 001</div>
+  <div class="scene-label">DIGITAL FORM / 3D</div>
+ </div>
 </section>
 
 <section class="section" id="services">
-<div class="section-head reveal">
-<div><div class="eyebrow">WHAT I DO / 01</div><h2>Digital, refined.</h2></div>
-<p>From the first idea to the finished product. Every detail has a purpose.</p>
-</div>
-<div class="cards">
-<div class="card reveal"><div class="number">01 / WEB</div><div class="card-icon">◈</div><h3>Web Development</h3><p>Modern, responsive websites with thoughtful layouts and smooth interactions.</p></div>
-<div class="card reveal"><div class="number">02 / APP</div><div class="card-icon">⌘</div><h3>Application Development</h3><p>Functional digital tools and Android applications designed around real needs.</p></div>
-<div class="card reveal"><div class="number">03 / DESIGN</div><div class="card-icon">✳</div><h3>UI / UX Design</h3><p>Clean interfaces, consistent visual systems and experiences people enjoy using.</p></div>
-</div>
+ <div class="container">
+  <div class="section-heading reveal">
+   <div><div class="section-kicker">01 / WHAT I DO</div><h2 data-en="Built for the digital world." data-ar="حلول للعالم الرقمي." data-ku="بۆ جیهانی دیجیتاڵی دروستکراوە.">Built for the digital world.</h2></div>
+   <p data-en="From a clear idea to a finished digital product. Thoughtful design, solid development and attention to detail." data-ar="من الفكرة الواضحة إلى المنتج الرقمي النهائي. تصميم مدروس وتطوير متقن واهتمام بالتفاصيل." data-ku="لە بیرۆکەیەکی ڕوونەوە تا بەرهەمێکی دیجیتاڵی تەواو. دیزاینی بیرلێکراو و پەرەپێدانی باش.">From a clear idea to a finished digital product. Thoughtful design, solid development and attention to detail.</p>
+  </div>
+  <div class="services reveal">
+   <article class="service">
+    <div class="service-number">01 / WEB</div><div class="service-icon">⌘</div>
+    <h3 data-en="Website Development" data-ar="تطوير المواقع" data-ku="پەرەپێدانی ماڵپەڕ">Website Development</h3>
+    <p data-en="Modern, responsive websites built to represent your business and turn visitors into customers." data-ar="مواقع حديثة ومتجاوبة تمثل عملك وتساعدك على الوصول إلى عملائك." data-ku="ماڵپەڕی مۆدێرن و گونجاو بۆ مۆبایل کە کارەکەت بە باشی پیشان دەدات.">Modern, responsive websites built to represent your business and turn visitors into customers.</p>
+   </article>
+   <article class="service">
+    <div class="service-number">02 / APPS</div><div class="service-icon">◈</div>
+    <h3 data-en="Application Development" data-ar="تطوير التطبيقات" data-ku="پەرەپێدانی ئەپ">Application Development</h3>
+    <p data-en="Practical application experiences designed around real needs, usability and performance." data-ar="تطبيقات عملية مصممة وفق الاحتياجات الحقيقية وسهولة الاستخدام والأداء." data-ku="ئەپی بەسوود کە لەسەر بنەمای پێویستی ڕاستەقینە و ئاسانکاری دروست دەکرێت.">Practical application experiences designed around real needs, usability and performance.</p>
+   </article>
+   <article class="service">
+    <div class="service-number">03 / ANDROID</div><div class="service-icon">▣</div>
+    <h3 data-en="Android & APK Projects" data-ar="مشاريع أندرويد و APK" data-ku="پرۆژەکانی ئەندرۆید و APK">Android & APK Projects</h3>
+    <p data-en="Custom Android tools and APK builds, with a focus on clean interfaces and dependable functionality." data-ar="أدوات أندرويد مخصصة وملفات APK بواجهات واضحة ووظائف موثوقة." data-ku="ئامرازی تایبەتی ئەندرۆید و APK بە ڕووکارێکی پاک و کارکردنی متمانەپێکراو.">Custom Android tools and APK builds, with a focus on clean interfaces and dependable functionality.</p>
+   </article>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="about">
-<div class="section-head reveal">
-<div><div class="eyebrow">THE TOOLKIT / 02</div><h2>Made with intent.</h2></div>
-<p>Technology is a tool. The experience is what matters.</p>
-</div>
-<div class="stack reveal">
-<span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">Android</span><span class="chip">Java</span><span class="chip">Responsive Design</span><span class="chip">UI / UX</span>
-</div>
-</section>
-
-
-<section class="yp-section" id="yp-work">
-  <div class="yp-kicker" data-en="SELECTED WORK" data-ar="أعمال مختارة" data-ku="هەڵبژاردەی کارەکان">SELECTED WORK</div>
-  <h2 data-en="Projects & experiments." data-ar="مشاريع وتجارب." data-ku="پڕۆژە و تاقیکردنەوەکان.">Projects & experiments.</h2>
-  <p class="yp-intro" data-en="A look at products and concepts in development." data-ar="نظرة على المنتجات والأفكار قيد التطوير." data-ku="سەیرێک لە بەرهەم و بیرۆکەکانی لە پەرەپێداندان.">A look at products and concepts in development.</p>
-  <div class="yp-grid">
-    <article class="yp-card yp-project"><span>01 / ANDROID TV</span><h3>NIGHTFALL-TV</h3><p data-en="A custom Android TV launcher concept focused on a clean, cinematic interface." data-ar="فكرة واجهة تشغيل مخصصة لتلفزيون أندرويد بتصميم سينمائي." data-ku="بیرۆکەی لانچەری تایبەتی Android TV بە ڕووکارێکی سینەمایی.">A custom Android TV launcher concept focused on a clean, cinematic interface.</p><small>IN DEVELOPMENT</small></article>
-    <article class="yp-card yp-project"><span>02 / E-COMMERCE</span><h3>Karasta Paints</h3><p data-en="A multilingual storefront concept for product discovery and WhatsApp enquiries." data-ar="فكرة متجر متعدد اللغات لعرض المنتجات والتواصل عبر واتساب." data-ku="بیرۆکەی فرۆشگای فرەزمان بۆ پیشاندانی بەرهەم و پەیوەندی واتساپ.">A multilingual storefront concept for product discovery and WhatsApp enquiries.</p><small>CONCEPT PROJECT</small></article>
-    <article class="yp-card yp-project"><span>03 / WEB DESIGN</span><h3>Yousef Programming</h3><p data-en="This portfolio: an evolving digital studio site with interactive 3D visuals." data-ar="هذا الموقع: معرض أعمال تفاعلي مع مؤثرات ثلاثية الأبعاد." data-ku="ئەم پۆرتفۆلیۆیە: ماڵپەڕێکی کارلێککەر بە بینینی سێ ڕەهەندی.">This portfolio: an evolving digital studio site with interactive 3D visuals.</p><small>PERSONAL PROJECT</small></article>
+ <div class="container about-grid">
+  <div class="about-copy reveal">
+   <div class="section-kicker">02 / THE APPROACH</div>
+   <h2 data-en="Technology with intention." data-ar="تقنية بهدف واضح." data-ku="تەکنەلۆژیا بە ئامانجی ڕوون.">Technology with intention.</h2>
+   <p data-en="I'm Yousef, an independent developer interested in building useful digital products. I care about how things look, how they work and how people experience them. Every project is an opportunity to make something clearer, faster and more useful." data-ar="أنا يوسف، مطور مستقل مهتم ببناء منتجات رقمية مفيدة. أهتم بالشكل والأداء وتجربة المستخدم. كل مشروع فرصة لصنع شيء أوضح وأسرع وأكثر فائدة." data-ku="من یوسفم، گەشەپێدەری سەربەخۆم و حەزم لە دروستکردنی بەرهەمی دیجیتاڵی بەسوودە. گرنگی بە شێوە و کارکردن و ئەزموونی بەکارهێنەر دەدەم.">I'm Yousef, an independent developer interested in building useful digital products. I care about how things look, how they work and how people experience them. Every project is an opportunity to make something clearer, faster and more useful.</p>
   </div>
+  <div class="about-panel reveal">
+   <div class="panel-top">YOUSIF PROGRAMMING / EST. 2026</div>
+   <div class="panel-title" data-en="Less noise.<br>More purpose." data-ar="ضجيج أقل.<br>هدف أكبر." data-ku="دەنگی کەمتر.<br>ئامانجی زیاتر.">Less noise.<br>More purpose.</div>
+   <div class="panel-bottom"><span>DESIGN / CODE</span><span>ERBIL, IRAQ</span></div>
+  </div>
+ </div>
 </section>
+
+<section class="section" id="work">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div><div class="section-kicker">03 / SELECTED WORK</div><h2 data-en="Made with purpose." data-ar="صُنعت بهدف." data-ku="بە ئامانج دروستکراوە.">Made with purpose.</h2></div>
+   <p data-en="A selection of the areas I build in. Each project starts with a problem worth solving." data-ar="مجموعة من المجالات التي أعمل عليها. يبدأ كل مشروع بمشكلة تستحق الحل." data-ku="هەڵبژاردەیەک لەو بوارانەی کاریان تێدا دەکەم. هەر پرۆژەیەک بە کێشەیەکی شایەنی چارەسەر دەست پێدەکات.">A selection of the areas I build in. Each project starts with a problem worth solving.</p>
+  </div>
+  <div class="work-grid reveal">
+   <article class="work-card">
+    <div class="work-type">01 / DIGITAL PRESENCE</div>
+    <div><h3 data-en="Business Websites" data-ar="مواقع الأعمال" data-ku="ماڵپەڕی بازرگانی">Business Websites</h3><p data-en="Professional online experiences for brands, shops and growing businesses." data-ar="تجارب رقمية احترافية للعلامات التجارية والمتاجر والشركات." data-ku="ئەزموونی ئۆنلاین بۆ براند و فرۆشگا و کاروباری گەشەسەندوو.">Professional online experiences for brands, shops and growing businesses.</p></div>
+    <div class="work-arrow">↗</div>
+   </article>
+   <article class="work-card">
+    <div class="work-type">02 / MOBILE SYSTEMS</div>
+    <div><h3 data-en="Android Applications" data-ar="تطبيقات أندرويد" data-ku="ئەپی ئەندرۆید">Android Applications</h3><p data-en="Purpose-built mobile tools with practical features and clear interfaces." data-ar="أدوات هاتف مصممة بميزات عملية وواجهات واضحة." data-ku="ئامرازی مۆبایلی بە تایبەتمەندیی بەسوود و ڕووکارێکی ڕوون.">Purpose-built mobile tools with practical features and clear interfaces.</p></div>
+    <div class="work-arrow">↗</div>
+   </article>
+  </div>
+ </div>
+</section>
+
 <section class="contact" id="contact">
-<div class="eyebrow">HAVE A PROJECT? / 03</div>
-<h2 class="reveal">Let's make it<br><span class="purple">real.</span></h2>
-<p>Have an idea? Let's discuss what we can build.</p>
-<a class="btn primary" href="https://wa.me/9647856148908?text=Hello%2C%20I%27m%20interested%20in%20working%20with%20you.">Start a conversation ↗</a>
+ <div class="container reveal">
+  <div class="section-kicker">04 / START A PROJECT</div>
+  <h2 data-en="Have an idea? Let's build it." data-ar="لديك فكرة؟ لنصنعها معاً." data-ku="بیرۆکەت هەیە؟ با پێکەوە دروستی بکەین.">Have an idea? Let's build it.</h2>
+  <p data-en="Tell me what you're planning. Let's turn the idea into something real." data-ar="أخبرني بما تخطط له. لنحوّل الفكرة إلى شيء حقيقي." data-ku="پێم بڵێ چی لە مێشکتدایە. با بیرۆکەکە بکەینە شتێکی ڕاستەقینە.">Tell me what you're planning. Let's turn the idea into something real.</p>
+  <a class="btn btn-primary" href="https://wa.me/9647856148908" target="_blank" rel="noopener" data-en="CONTACT ON WHATSAPP ↗" data-ar="تواصل عبر واتساب ↗" data-ku="پەیوەندی لە واتساپ ↗">CONTACT ON WHATSAPP ↗</a>
+ </div>
 </section>
 </main>
 
 <footer>
-<span>© 2026 YOUSSEF PROGRAMMING</span>
-<span>Designed & developed with purpose.</span>
+ <div class="container footer-inner">
+  <span>© 2026 YOUSIF PROGRAMMING</span>
+  <span data-en="INDEPENDENT DIGITAL STUDIO · ERBIL, IRAQ" data-ar="استوديو رقمي مستقل · أربيل، العراق" data-ku="ستۆدیۆی دیجیتاڵی سەربەخۆ · هەولێر، عێراق">INDEPENDENT DIGITAL STUDIO · ERBIL, IRAQ</span>
+ </div>
 </footer>
 
-<script type="module">
-const canvas = document.querySelector('#scene');
-let active = false, started = false, frame = 0;
+<script>
+const header=document.getElementById('header');
+const menu=document.getElementById('mobilePanel');
+const menuButton=document.getElementById('menuToggle');
+const languageButton=document.getElementById('language');
+let language='en';
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('show');
-  });
-}, {threshold: 0.12});
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-async function startScene() {
-  if (started) return;
-
-  try {
-    const THREE = await import('./three.module.js');
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.8);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: 'low-power'
-    });
-
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
-    renderer.setClearColor(0x000000, 0);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-
-    const violetLight = new THREE.PointLight(0x9867ff, 42, 18);
-    violetLight.position.set(3, 3, 4);
-    scene.add(violetLight);
-
-    const blueLight = new THREE.PointLight(0x4230aa, 25, 16);
-    blueLight.position.set(-4, -2, 2);
-    scene.add(blueLight);
-
-    const core = new THREE.Group();
-    scene.add(core);
-
-    const darkMetal = new THREE.MeshPhysicalMaterial({
-      color: 0x171321,
-      metalness: 0.92,
-      roughness: 0.23,
-      clearcoat: 1,
-      clearcoatRoughness: 0.12
-    });
-
-    const energyMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x7544d9,
-      metalness: 0.72,
-      roughness: 0.16,
-      emissive: 0x35106e,
-      emissiveIntensity: 0.65,
-      clearcoat: 1
-    });
-
-    const coreBody = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(1.12, 1),
-      darkMetal
-    );
-    core.add(coreBody);
-
-    const innerCore = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.72, 1),
-      energyMaterial
-    );
-    core.add(innerCore);
-
-    const innerWire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.91, 1),
-      new THREE.MeshBasicMaterial({
-        color: 0xc2a4ff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.22
-      })
-    );
-    core.add(innerWire);
-
-    const shell = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.48, 1),
-      new THREE.MeshBasicMaterial({
-        color: 0x9871ed,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.12
-      })
-    );
-    core.add(shell);
-
-    const orbitalGroups = [];
-
-    for (let i = 0; i < 3; i++) {
-      const orbit = new THREE.Group();
-      orbit.rotation.set(
-        i * 0.85 + 0.35,
-        i * 1.1,
-        i * 0.55
-      );
-
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(2.02 + i * 0.12, 0.018, 8, 96),
-        new THREE.MeshStandardMaterial({
-          color: i === 1 ? 0xc3a4ff : 0x7650c9,
-          metalness: 0.8,
-          roughness: 0.24,
-          emissive: 0x29104d,
-          emissiveIntensity: 0.65
-        })
-      );
-      orbit.add(ring);
-
-      const nodeCount = i === 1 ? 4 : 3;
-      for (let j = 0; j < nodeCount; j++) {
-        const angle = (j / nodeCount) * Math.PI * 2;
-        const node = new THREE.Mesh(
-          new THREE.SphereGeometry(0.075, 10, 8),
-          new THREE.MeshBasicMaterial({
-            color: j % 2 ? 0xb99aff : 0x7650ff
-          })
-        );
-
-        node.position.set(
-          Math.cos(angle) * (2.02 + i * 0.12),
-          Math.sin(angle) * (2.02 + i * 0.12),
-          0
-        );
-        orbit.add(node);
-      }
-
-      core.add(orbit);
-      orbitalGroups.push(orbit);
-    }
-
-    const particles = [];
-    const particlePositions = [];
-
-    for (let i = 0; i < 110; i++) {
-      particlePositions.push(
-        (Math.random() - 0.5) * 9,
-        (Math.random() - 0.5) * 9,
-        (Math.random() - 0.5) * 5
-      );
-    }
-
-    const particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(particlePositions, 3)
-    );
-
-    const particleField = new THREE.Points(
-      particleGeometry,
-      new THREE.PointsMaterial({
-        color: 0xa98aff,
-        size: 0.025,
-        transparent: true,
-        opacity: 0.65,
-        sizeAttenuation: true
-      })
-    );
-    scene.add(particleField);
-
-    let mx = 0;
-    let my = 0;
-
-    window.addEventListener('pointermove', e => {
-      mx = (e.clientX / innerWidth - 0.5) * 0.45;
-      my = (e.clientY / innerHeight - 0.5) * 0.35;
-    }, { passive: true });
-
-    function resize() {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (!w || !h) return;
-
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-
-      if (!active) renderer.render(scene, camera);
-    }
-
-    new ResizeObserver(resize).observe(canvas);
-    resize();
-
-    started = true;
-
-    let lastFrame = 0;
-
-    function animate(now = 0) {
-      if (!active || document.hidden) {
-        frame = 0;
-        return;
-      }
-
-      frame = requestAnimationFrame(animate);
-
-      if (now - lastFrame < 33) return;
-      lastFrame = now;
-
-      core.rotation.y += (mx - core.rotation.y) * 0.018;
-      core.rotation.x += (my - core.rotation.x) * 0.018;
-
-      innerCore.rotation.y += 0.006;
-      innerCore.rotation.x += 0.003;
-      innerWire.rotation.y -= 0.002;
-      shell.rotation.y += 0.0015;
-      shell.rotation.x -= 0.001;
-
-      orbitalGroups[0].rotation.z += 0.003;
-      orbitalGroups[1].rotation.x -= 0.002;
-      orbitalGroups[2].rotation.y += 0.0025;
-
-      particleField.rotation.y += 0.0003;
-
-      renderer.render(scene, camera);
-    }
-
-    window.sceneVisibility = visible => {
-      active = visible;
-      if (active && !frame && !document.hidden) animate();
-    };
-
-    if (active) animate();
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      } else if (active && !frame) {
-        animate();
-      }
-    });
-
-  } catch (error) {
-    started = false;
-    console.warn('3D scene unavailable:', error);
-  }
-}
-
-new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      active = true;
-      startScene();
-      if (window.sceneVisibility) window.sceneVisibility(true);
-    } else {
-      active = false;
-      if (window.sceneVisibility) window.sceneVisibility(false);
-    }
-  });
-}).observe(canvas);
-
-
-
-
-let languageIndex=0;
-const languageCodes=['en','ar','ku'];
-const languageNames=['عربي / EN','کوردی / عربي','EN / کوردی'];
-const languageButton=document.querySelector('#language');
-
-const pageTranslations={
-'.tag':[
-'INDEPENDENT DIGITAL DEVELOPER',
-'مطور رقمي مستقل',
-'گەشەپێدەری دیجیتاڵی سەربەخۆ'
-],
-'.hero h1':[
-'Building<br>digital <span class="purple">things.</span>',
-'نصنع<br>حلولاً <span class="purple">رقمية.</span>',
-'دروستکردنی<br><span class="purple">بەرهەمی</span> دیجیتاڵی.'
-],
-'.stats .stat:nth-child(1) small':['DESIGN FIRST','التصميم أولاً','سەرەتا دیزاین'],
-'.stats .stat:nth-child(2) small':['BUILT FOR PEOPLE','مصمم للناس','بۆ خزمەتکردنی خەڵک'],
-'.stats .stat:nth-child(3) small':['ALWAYS EVOLVING','في تطور مستمر','بەردەوام لە پەرەپێشاندان'],
-'.orbit-label':['INTERACTIVE 3D / 001','تصميم ثلاثي الأبعاد تفاعلي / 001','سێ ڕەهەندی کارلێککەر / 001'],
-'#services .eyebrow':['WHAT I DO / 01','ماذا أقدم / 01','چی پێشکەش دەکەم / 01'],
-'#services h2':['Digital, refined.','إبداع رقمي بإتقان.','دیزاینی دیجیتاڵی بە وردی.'],
-'#services .section-head p':['From the first idea to the finished product. Every detail has a purpose.','من الفكرة الأولى إلى المنتج النهائي. لكل تفصيل غاية.','لە یەکەم بیرۆکەوە تا بەرهەمی کۆتایی. هەر وردەکارییەک ئامانجێکی هەیە.'],
-'#services .card:nth-child(1) h3':['Web Development','تطوير المواقع','گەشەپێدانی ماڵپەڕ'],
-'#services .card:nth-child(1) p':['Modern, responsive websites with thoughtful layouts and smooth interactions.','مواقع حديثة ومتجاوبة بتصميم مدروس وتفاعلات سلسة.','ماڵپەڕی مۆدێرن و گونجاو لەگەڵ هەموو شاشەکان، بە دیزاینی ورد و کارلێکی نەرم.'],
-'#services .card:nth-child(2) h3':['Application Development','تطوير التطبيقات','گەشەپێدانی ئەپلیکەیشن'],
-'#services .card:nth-child(2) p':['Functional digital tools and Android applications designed around real needs.','أدوات رقمية وتطبيقات أندرويد عملية مصممة لتلبية الاحتياجات الحقيقية.','ئامرازی دیجیتاڵی و ئەپلیکەیشنی ئەندرۆید کە بۆ پێداویستییە ڕاستەقینەکان دروست کراون.'],
-'#services .card:nth-child(3) h3':['UI / UX Design','تصميم واجهات وتجربة المستخدم','دیزاینی UI / UX'],
-'#services .card:nth-child(3) p':['Clean interfaces, consistent visual systems and experiences people enjoy using.','واجهات واضحة وأنظمة بصرية متناسقة وتجارب سهلة وممتعة.','ڕووکارێکی پاک، سیستەمی بینراوی یەکگرتوو و ئەزموونێکی خۆش بۆ بەکارهێنەر.'],
-'#about .eyebrow':['THE TOOLKIT / 02','الأدوات والتقنيات / 02','ئامراز و تەکنەلۆژیاکان / 02'],
-'#about h2':['Made with intent.','صُنع بهدف.','بە ئامانج دروستکراوە.'],
-'#about .section-head p':['Technology is a tool. The experience is what matters.','التكنولوجيا وسيلة. تجربة المستخدم هي الأهم.','تەکنەلۆژیا ئامرازە؛ ئەزموونی بەکارهێنەر گرنگترینە.'],
-'.yp-kicker':['SELECTED WORK','أعمال مختارة','هەڵبژاردەی کارەکان'],
-'.yp-section h2':['Projects & experiments.','مشاريع وتجارب.','پڕۆژە و تاقیکردنەوەکان.'],
-'.yp-intro':['A look at products and concepts in development.','نظرة على المنتجات والأفكار قيد التطوير.','سەیرێک لە بەرهەم و بیرۆکەکانی لە پەرەپێداندان.'],
-'.yp-project:nth-child(1) p':['A custom Android TV launcher concept focused on a clean, cinematic interface.','فكرة واجهة تشغيل مخصصة لتلفزيون أندرويد بتصميم سينمائي.','بیرۆکەی لانچەری تایبەتی Android TV بە ڕووکارێکی سینەمایی.'],
-'.yp-project:nth-child(2) p':['A multilingual storefront concept for product discovery and WhatsApp enquiries.','فكرة متجر متعدد اللغات لعرض المنتجات والتواصل عبر واتساب.','بیرۆکەی فرۆشگای فرەزمان بۆ پیشاندانی بەرهەم و پەیوەندی واتساپ.'],
-'.yp-project:nth-child(3) p':['This portfolio: an evolving digital studio site with interactive 3D visuals.','هذا الموقع: معرض أعمال تفاعلي مع مؤثرات ثلاثية الأبعاد.','ئەم پۆرتفۆلیۆیە: ماڵپەڕێکی کارلێککەر بە بینینی سێ ڕەهەندی.'],
-'.yp-project:nth-child(1) small':['IN DEVELOPMENT','قيد التطوير','لە پەرەپێداندان'],
-'.yp-project:nth-child(2) small':['CONCEPT PROJECT','مشروع تجريبي','پڕۆژەی بیرۆکەیی'],
-'.yp-project:nth-child(3) small':['PERSONAL PROJECT','مشروع شخصي','پڕۆژەی کەسی'],
-'.contact .eyebrow':['HAVE A PROJECT? / 03','هل لديك مشروع؟ / 03','پڕۆژەیەکت هەیە؟ / 03'],
-'.contact h2':['Let\\'s make it<br><span class="purple">real.</span>','دعنا نحول فكرتك<br>إلى <span class="purple">واقع.</span>','با بیرۆکەکەت بکەینە<br><span class="purple">ڕاستی.</span>'],
-'.contact p':['Have an idea? Let\\'s discuss what we can build.','لديك فكرة؟ دعنا نناقش ما يمكننا إنجازه.','بیرۆکەیەکت هەیە؟ با گفتوگۆ لەسەر ئەوە بکەین چی دروست بکەین.'],
-'.contact .btn':['Start a conversation ↗','ابدأ المحادثة ↗','دەست بە گفتوگۆ بکە ↗'],
-'footer span:nth-child(2)':[
-'Designed & developed with purpose.',
-'صُمم وطُور بهدف واضح.',
-'بە ئامانج دیزاین و گەشە پێدراوە.'
-],
-'a[href="#yp-work"]':['Projects','المشاريع','پڕۆژەکان']
-};
-
-function applyLanguage(lang){
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==='en'?'ltr':'rtl';
-
- document.querySelectorAll('[data-en]').forEach(el=>{
-   el.textContent=el.dataset[lang]||el.dataset.en;
- });
-
- Object.entries(pageTranslations).forEach(([selector,values])=>{
-   document.querySelectorAll(selector).forEach(el=>{
-     el.innerHTML=values[languageCodes.indexOf(lang)];
-   });
- });
-
- languageButton.textContent=languageNames[languageIndex];
-}
-
-languageButton.onclick=()=>{
- languageIndex=(languageIndex+1)%3;
- applyLanguage(languageCodes[languageIndex]);
-};
-const menuButton=document.querySelector('#menu-toggle');
-const mobileMenu=document.querySelector('#mobile-menu');
-menuButton.onclick=()=>{
- const open=mobileMenu.classList.toggle('open');
- menuButton.setAttribute('aria-expanded',String(open));
- menuButton.textContent=open?'✕':'☰';
-};
-mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
- mobileMenu.classList.remove('open');
- menuButton.setAttribute('aria-expanded','false');
- menuButton.textContent='☰';
-}));
-
-const progress=document.querySelector('#scroll-progress');
-const backTop=document.querySelector('#back-top');
-let scrollTick=false;
 window.addEventListener('scroll',()=>{
- if(scrollTick)return;
- scrollTick=true;
- requestAnimationFrame(()=>{
-  const max=document.documentElement.scrollHeight-innerHeight;
-  const pct=max>0?(scrollY/max)*100:0;
-  progress.style.width=pct+'%';
-  backTop.classList.toggle('visible',scrollY>500);
-  scrollTick=false;
- });
+ header.classList.toggle('scrolled',window.scrollY>20);
 },{passive:true});
-backTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
- a.addEventListener('click',e=>{
-  const target=document.querySelector(a.getAttribute('href'));
-  if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+menuButton.addEventListener('click',()=>{
+ const open=menu.classList.toggle('open');
+ menuButton.textContent=open?'×':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+menu.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  menu.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
  });
 });
 
+const languageOrder=['en','ar','ku'];
+const languageLabels={en:'EN / AR / KU',ar:'عربي / KU / EN',ku:'کوردی / EN / AR'};
 
+function setLanguage(next){
+ language=next;
+ document.documentElement.lang=next;
+ document.documentElement.dir=next==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-'+next+']').forEach(el=>{
+  el.innerHTML=el.getAttribute('data-'+next);
+ });
+ languageButton.textContent=languageLabels[next];
+}
+languageButton.addEventListener('click',()=>{
+ const next=languageOrder[(languageOrder.indexOf(language)+1)%languageOrder.length];
+ setLanguage(next);
+});
 
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const visual=document.getElementById('visual');
+const scene=document.getElementById('scene');
+if(matchMedia('(pointer:fine)').matches){
+ visual.addEventListener('pointermove',e=>{
+  const r=visual.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  scene.style.animation='none';
+  scene.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg) translateY(-5px)`;
+ });
+ visual.addEventListener('pointerleave',()=>{
+  scene.style.animation='';
+  scene.style.transform='';
+ });
+}
 </script>
-<a class="floating-whatsapp" href="https://wa.me/9647856148908?text=Hello%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
-<span class="wa-icon">W</span><span>LET'S TALK</span>
-</a>
-<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
 </body>
 </html>
