@@ -331,103 +331,214 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 async function startScene() {
   if (started) return;
-  started = true;
 
   try {
     const THREE = await import('./three.module.js');
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
-    camera.position.z = 8;
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0, 7.8);
 
     const renderer = new THREE.WebGLRenderer({
-      canvas, alpha: true, antialias: false, powerPreference: 'low-power'
+      canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'low-power'
     });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
+
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
     renderer.setClearColor(0x000000, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
-    const light = new THREE.PointLight(0xa78bfa, 35, 30);
-    light.position.set(3, 4, 5);
-    scene.add(light);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+    const violetLight = new THREE.PointLight(0x9867ff, 42, 18);
+    violetLight.position.set(3, 3, 4);
+    scene.add(violetLight);
+
+    const blueLight = new THREE.PointLight(0x4230aa, 25, 16);
+    blueLight.position.set(-4, -2, 2);
+    scene.add(blueLight);
 
     const core = new THREE.Group();
     scene.add(core);
 
-    const knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.25, .39, 64, 8, 2, 5),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x9871ed, metalness: .75, roughness: .19,
-        clearcoat: 1, clearcoatRoughness: .1
-      })
-    );
-    core.add(knot);
+    const darkMetal = new THREE.MeshPhysicalMaterial({
+      color: 0x171321,
+      metalness: 0.92,
+      roughness: 0.23,
+      clearcoat: 1,
+      clearcoatRoughness: 0.12
+    });
 
-    const wire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.05, 0),
+    const energyMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0x7544d9,
+      metalness: 0.72,
+      roughness: 0.16,
+      emissive: 0x35106e,
+      emissiveIntensity: 0.65,
+      clearcoat: 1
+    });
+
+    const coreBody = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(1.12, 1),
+      darkMetal
+    );
+    core.add(coreBody);
+
+    const innerCore = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.72, 1),
+      energyMaterial
+    );
+    core.add(innerCore);
+
+    const innerWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.91, 1),
       new THREE.MeshBasicMaterial({
-        color: 0xa78bfa, wireframe: true, transparent: true, opacity: .10
+        color: 0xc2a4ff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
       })
     );
-    core.add(wire);
+    core.add(innerWire);
 
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(2.6, .009, 5, 48),
+    const shell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.48, 1),
       new THREE.MeshBasicMaterial({
-        color: 0x9871ed, transparent: true, opacity: .7
+        color: 0x9871ed,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.12
       })
     );
-    ring.rotation.x = 1.1;
-    core.add(ring);
+    core.add(shell);
 
-    const positions = [];
-    for (let i = 0; i < 80; i++) {
-      positions.push(
-        (Math.random() - .5) * 12,
-        (Math.random() - .5) * 12,
-        (Math.random() - .5) * 7
+    const orbitalGroups = [];
+
+    for (let i = 0; i < 3; i++) {
+      const orbit = new THREE.Group();
+      orbit.rotation.set(
+        i * 0.85 + 0.35,
+        i * 1.1,
+        i * 0.55
+      );
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(2.02 + i * 0.12, 0.018, 8, 96),
+        new THREE.MeshStandardMaterial({
+          color: i === 1 ? 0xc3a4ff : 0x7650c9,
+          metalness: 0.8,
+          roughness: 0.24,
+          emissive: 0x29104d,
+          emissiveIntensity: 0.65
+        })
+      );
+      orbit.add(ring);
+
+      const nodeCount = i === 1 ? 4 : 3;
+      for (let j = 0; j < nodeCount; j++) {
+        const angle = (j / nodeCount) * Math.PI * 2;
+        const node = new THREE.Mesh(
+          new THREE.SphereGeometry(0.075, 10, 8),
+          new THREE.MeshBasicMaterial({
+            color: j % 2 ? 0xb99aff : 0x7650ff
+          })
+        );
+
+        node.position.set(
+          Math.cos(angle) * (2.02 + i * 0.12),
+          Math.sin(angle) * (2.02 + i * 0.12),
+          0
+        );
+        orbit.add(node);
+      }
+
+      core.add(orbit);
+      orbitalGroups.push(orbit);
+    }
+
+    const particles = [];
+    const particlePositions = [];
+
+    for (let i = 0; i < 110; i++) {
+      particlePositions.push(
+        (Math.random() - 0.5) * 9,
+        (Math.random() - 0.5) * 9,
+        (Math.random() - 0.5) * 5
       );
     }
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    scene.add(new THREE.Points(
-      particlesGeo,
-      new THREE.PointsMaterial({color: 0xa78bfa, size: .018, transparent: true, opacity: .7})
-    ));
 
-    let mx = 0, my = 0;
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(particlePositions, 3)
+    );
+
+    const particleField = new THREE.Points(
+      particleGeometry,
+      new THREE.PointsMaterial({
+        color: 0xa98aff,
+        size: 0.025,
+        transparent: true,
+        opacity: 0.65,
+        sizeAttenuation: true
+      })
+    );
+    scene.add(particleField);
+
+    let mx = 0;
+    let my = 0;
+
     window.addEventListener('pointermove', e => {
-      mx = (e.clientX / innerWidth - .5) * .5;
-      my = (e.clientY / innerHeight - .5) * .5;
-    }, {passive: true});
+      mx = (e.clientX / innerWidth - 0.5) * 0.45;
+      my = (e.clientY / innerHeight - 0.5) * 0.35;
+    }, { passive: true });
 
     function resize() {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
       if (!w || !h) return;
+
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+
       if (!active) renderer.render(scene, camera);
     }
 
     new ResizeObserver(resize).observe(canvas);
     resize();
 
+    started = true;
+
     let lastFrame = 0;
+
     function animate(now = 0) {
       if (!active || document.hidden) {
         frame = 0;
         return;
       }
+
       frame = requestAnimationFrame(animate);
+
       if (now - lastFrame < 33) return;
       lastFrame = now;
-      core.rotation.y += (mx - core.rotation.y) * .025;
-      core.rotation.x += (my - core.rotation.x) * .025;
-      knot.rotation.x += .002;
-      knot.rotation.y += .004;
-      wire.rotation.y -= .001;
-      ring.rotation.z += .002;
+
+      core.rotation.y += (mx - core.rotation.y) * 0.018;
+      core.rotation.x += (my - core.rotation.x) * 0.018;
+
+      innerCore.rotation.y += 0.006;
+      innerCore.rotation.x += 0.003;
+      innerWire.rotation.y -= 0.002;
+      shell.rotation.y += 0.0015;
+      shell.rotation.x -= 0.001;
+
+      orbitalGroups[0].rotation.z += 0.003;
+      orbitalGroups[1].rotation.x -= 0.002;
+      orbitalGroups[2].rotation.y += 0.0025;
+
+      particleField.rotation.y += 0.0003;
+
       renderer.render(scene, camera);
     }
 
@@ -442,9 +553,13 @@ async function startScene() {
       if (document.hidden) {
         cancelAnimationFrame(frame);
         frame = 0;
-      } else if (active && !frame) animate();
+      } else if (active && !frame) {
+        animate();
+      }
     });
+
   } catch (error) {
+    started = false;
     console.warn('3D scene unavailable:', error);
   }
 }
