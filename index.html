@@ -464,23 +464,81 @@ new IntersectionObserver(entries => {
 
 
 
+
 let languageIndex=0;
 const languageCodes=['en','ar','ku'];
 const languageNames=['عربي / EN','کوردی / عربي','EN / کوردی'];
 const languageButton=document.querySelector('#language');
 
-languageButton.onclick=()=>{
- languageIndex=(languageIndex+1)%3;
- const lang=languageCodes[languageIndex];
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-en]').forEach(el=>{
-   const value=el.dataset[lang]||el.dataset.en;
-   el.textContent=value;
- });
- languageButton.textContent=languageNames[languageIndex];
+const pageTranslations={
+'.tag':[
+'INDEPENDENT DIGITAL DEVELOPER',
+'مطور رقمي مستقل',
+'گەشەپێدەری دیجیتاڵی سەربەخۆ'
+],
+'.hero h1':[
+'Building<br>digital <span class="purple">things.</span>',
+'نصنع<br>حلولاً <span class="purple">رقمية.</span>',
+'دروستکردنی<br><span class="purple">بەرهەمی</span> دیجیتاڵی.'
+],
+'.stats .stat:nth-child(1) small':['DESIGN FIRST','التصميم أولاً','سەرەتا دیزاین'],
+'.stats .stat:nth-child(2) small':['BUILT FOR PEOPLE','مصمم للناس','بۆ خزمەتکردنی خەڵک'],
+'.stats .stat:nth-child(3) small':['ALWAYS EVOLVING','في تطور مستمر','بەردەوام لە پەرەپێشاندان'],
+'.orbit-label':['INTERACTIVE 3D / 001','تصميم ثلاثي الأبعاد تفاعلي / 001','سێ ڕەهەندی کارلێککەر / 001'],
+'#services .eyebrow':['WHAT I DO / 01','ماذا أقدم / 01','چی پێشکەش دەکەم / 01'],
+'#services h2':['Digital, refined.','إبداع رقمي بإتقان.','دیزاینی دیجیتاڵی بە وردی.'],
+'#services .section-head p':['From the first idea to the finished product. Every detail has a purpose.','من الفكرة الأولى إلى المنتج النهائي. لكل تفصيل غاية.','لە یەکەم بیرۆکەوە تا بەرهەمی کۆتایی. هەر وردەکارییەک ئامانجێکی هەیە.'],
+'#services .card:nth-child(1) h3':['Web Development','تطوير المواقع','گەشەپێدانی ماڵپەڕ'],
+'#services .card:nth-child(1) p':['Modern, responsive websites with thoughtful layouts and smooth interactions.','مواقع حديثة ومتجاوبة بتصميم مدروس وتفاعلات سلسة.','ماڵپەڕی مۆدێرن و گونجاو لەگەڵ هەموو شاشەکان، بە دیزاینی ورد و کارلێکی نەرم.'],
+'#services .card:nth-child(2) h3':['Application Development','تطوير التطبيقات','گەشەپێدانی ئەپلیکەیشن'],
+'#services .card:nth-child(2) p':['Functional digital tools and Android applications designed around real needs.','أدوات رقمية وتطبيقات أندرويد عملية مصممة لتلبية الاحتياجات الحقيقية.','ئامرازی دیجیتاڵی و ئەپلیکەیشنی ئەندرۆید کە بۆ پێداویستییە ڕاستەقینەکان دروست کراون.'],
+'#services .card:nth-child(3) h3':['UI / UX Design','تصميم واجهات وتجربة المستخدم','دیزاینی UI / UX'],
+'#services .card:nth-child(3) p':['Clean interfaces, consistent visual systems and experiences people enjoy using.','واجهات واضحة وأنظمة بصرية متناسقة وتجارب سهلة وممتعة.','ڕووکارێکی پاک، سیستەمی بینراوی یەکگرتوو و ئەزموونێکی خۆش بۆ بەکارهێنەر.'],
+'#about .eyebrow':['THE TOOLKIT / 02','الأدوات والتقنيات / 02','ئامراز و تەکنەلۆژیاکان / 02'],
+'#about h2':['Made with intent.','صُنع بهدف.','بە ئامانج دروستکراوە.'],
+'#about .section-head p':['Technology is a tool. The experience is what matters.','التكنولوجيا وسيلة. تجربة المستخدم هي الأهم.','تەکنەلۆژیا ئامرازە؛ ئەزموونی بەکارهێنەر گرنگترینە.'],
+'.yp-kicker':['SELECTED WORK','أعمال مختارة','هەڵبژاردەی کارەکان'],
+'.yp-section h2':['Projects & experiments.','مشاريع وتجارب.','پڕۆژە و تاقیکردنەوەکان.'],
+'.yp-intro':['A look at products and concepts in development.','نظرة على المنتجات والأفكار قيد التطوير.','سەیرێک لە بەرهەم و بیرۆکەکانی لە پەرەپێداندان.'],
+'.yp-project:nth-child(1) p':['A custom Android TV launcher concept focused on a clean, cinematic interface.','فكرة واجهة تشغيل مخصصة لتلفزيون أندرويد بتصميم سينمائي.','بیرۆکەی لانچەری تایبەتی Android TV بە ڕووکارێکی سینەمایی.'],
+'.yp-project:nth-child(2) p':['A multilingual storefront concept for product discovery and WhatsApp enquiries.','فكرة متجر متعدد اللغات لعرض المنتجات والتواصل عبر واتساب.','بیرۆکەی فرۆشگای فرەزمان بۆ پیشاندانی بەرهەم و پەیوەندی واتساپ.'],
+'.yp-project:nth-child(3) p':['This portfolio: an evolving digital studio site with interactive 3D visuals.','هذا الموقع: معرض أعمال تفاعلي مع مؤثرات ثلاثية الأبعاد.','ئەم پۆرتفۆلیۆیە: ماڵپەڕێکی کارلێککەر بە بینینی سێ ڕەهەندی.'],
+'.yp-project:nth-child(1) small':['IN DEVELOPMENT','قيد التطوير','لە پەرەپێداندان'],
+'.yp-project:nth-child(2) small':['CONCEPT PROJECT','مشروع تجريبي','پڕۆژەی بیرۆکەیی'],
+'.yp-project:nth-child(3) small':['PERSONAL PROJECT','مشروع شخصي','پڕۆژەی کەسی'],
+'.contact .eyebrow':['HAVE A PROJECT? / 03','هل لديك مشروع؟ / 03','پڕۆژەیەکت هەیە؟ / 03'],
+'.contact h2':['Let\\'s make it<br><span class="purple">real.</span>','دعنا نحول فكرتك<br>إلى <span class="purple">واقع.</span>','با بیرۆکەکەت بکەینە<br><span class="purple">ڕاستی.</span>'],
+'.contact p':['Have an idea? Let\\'s discuss what we can build.','لديك فكرة؟ دعنا نناقش ما يمكننا إنجازه.','بیرۆکەیەکت هەیە؟ با گفتوگۆ لەسەر ئەوە بکەین چی دروست بکەین.'],
+'.contact .btn':['Start a conversation ↗','ابدأ المحادثة ↗','دەست بە گفتوگۆ بکە ↗'],
+'footer span:nth-child(2)':[
+'Designed & developed with purpose.',
+'صُمم وطُور بهدف واضح.',
+'بە ئامانج دیزاین و گەشە پێدراوە.'
+],
+'a[href="#yp-work"]':['Projects','المشاريع','پڕۆژەکان']
 };
 
+function applyLanguage(lang){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='en'?'ltr':'rtl';
+
+ document.querySelectorAll('[data-en]').forEach(el=>{
+   el.textContent=el.dataset[lang]||el.dataset.en;
+ });
+
+ Object.entries(pageTranslations).forEach(([selector,values])=>{
+   document.querySelectorAll(selector).forEach(el=>{
+     el.innerHTML=values[languageCodes.indexOf(lang)];
+   });
+ });
+
+ languageButton.textContent=languageNames[languageIndex];
+}
+
+languageButton.onclick=()=>{
+ languageIndex=(languageIndex+1)%3;
+ applyLanguage(languageCodes[languageIndex]);
+};
 const menuButton=document.querySelector('#menu-toggle');
 const mobileMenu=document.querySelector('#mobile-menu');
 menuButton.onclick=()=>{
