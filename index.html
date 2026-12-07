@@ -430,19 +430,20 @@ function setLanguage(next){
   el.innerHTML=el.getAttribute('data-'+next);
  });
  languageButton.textContent=languageLabels[next];
+ updateWhatsAppLink();
 }
 
 const whatsappButton=document.getElementById('whatsappButton');
-whatsappButton.addEventListener('click',()=>{
- const messages={
-  en:"Hello! I'm interested in your services. I'd like to discuss a project and get more information.",
-  ar:"مرحباً، أنا مهتم بخدماتكم. أود مناقشة مشروع ومعرفة المزيد من التفاصيل.",
-  ku:"سڵاو، من حەز دەکەم سوود لە خزمەتگوزارییەکانتان وەربگرم. دەمەوێت دەربارەی پڕۆژەیەک گفتوگۆ بکەین و زانیاری زیاتر وەربگرم."
- };
- const activeLanguage=document.documentElement.lang;
- const message=messages[activeLanguage]||messages.en;
+const whatsappMessages={
+ en:"Hello! I'm interested in your services. I'd like to discuss a project and get more information.",
+ ar:"مرحباً، أنا مهتم بخدماتكم. أود مناقشة مشروع ومعرفة المزيد من التفاصيل.",
+ ku:"سڵاو، من حەز دەکەم سوود لە خزمەتگوزارییەکانتان وەربگرم. دەمەوێت دەربارەی پڕۆژەیەک گفتوگۆ بکەین و زانیاری زیاتر وەربگرم."
+};
+function updateWhatsAppLink(){
+ const message=whatsappMessages[language]||whatsappMessages.en;
  whatsappButton.href='https://wa.me/9647856148908?text='+encodeURIComponent(message);
-});
+}
+updateWhatsAppLink();
 
 languageButton.addEventListener('click',()=>{
  const next=languageOrder[(languageOrder.indexOf(language)+1)%languageOrder.length];
