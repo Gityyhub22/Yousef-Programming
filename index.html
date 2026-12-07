@@ -382,7 +382,7 @@ footer{border-top:1px solid var(--line);padding:27px 0}
   <div class="section-kicker">04 / START A PROJECT</div>
   <h2 data-en="Have an idea? Let's build it." data-ar="لديك فكرة؟ لنصنعها معاً." data-ku="بیرۆکەت هەیە؟ با پێکەوە دروستی بکەین.">Have an idea? Let's build it.</h2>
   <p data-en="Tell me what you're planning. Let's turn the idea into something real." data-ar="أخبرني بما تخطط له. لنحوّل الفكرة إلى شيء حقيقي." data-ku="پێم بڵێ چی لە مێشکتدایە. با بیرۆکەکە بکەینە شتێکی ڕاستەقینە.">Tell me what you're planning. Let's turn the idea into something real.</p>
-  <a class="btn btn-primary" href="https://wa.me/9647856148908" target="_blank" rel="noopener" data-en="CONTACT ON WHATSAPP ↗" data-ar="تواصل عبر واتساب ↗" data-ku="پەیوەندی لە واتساپ ↗">CONTACT ON WHATSAPP ↗</a>
+  <a id="whatsappButton" class="btn btn-primary" href="https://wa.me/9647856148908" target="_blank" rel="noopener" data-en="CONTACT ON WHATSAPP ↗" data-ar="تواصل عبر واتساب ↗" data-ku="پەیوەندی لە واتساپ ↗">CONTACT ON WHATSAPP ↗</a>
  </div>
 </section>
 </main>
@@ -431,6 +431,19 @@ function setLanguage(next){
  });
  languageButton.textContent=languageLabels[next];
 }
+
+const whatsappButton=document.getElementById('whatsappButton');
+whatsappButton.addEventListener('click',()=>{
+ const messages={
+  en:"Hello! I'm interested in your services. I'd like to discuss a project and get more information.",
+  ar:"مرحباً، أنا مهتم بخدماتكم. أود مناقشة مشروع ومعرفة المزيد من التفاصيل.",
+  ku:"سڵاو، من حەز دەکەم سوود لە خزمەتگوزارییەکانتان وەربگرم. دەمەوێت دەربارەی پڕۆژەیەک گفتوگۆ بکەین و زانیاری زیاتر وەربگرم."
+ };
+ const activeLanguage=document.documentElement.lang;
+ const message=messages[activeLanguage]||messages.en;
+ whatsappButton.href='https://wa.me/9647856148908?text='+encodeURIComponent(message);
+});
+
 languageButton.addEventListener('click',()=>{
  const next=languageOrder[(languageOrder.indexOf(language)+1)%languageOrder.length];
  setLanguage(next);
